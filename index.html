@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackScope</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#results-title">Skip to results</a>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand-group"><a class="brand" href="/" aria-label="HackScope home"><span class="mark" aria-hidden="true"></span>HackScope</a><span class="campus">VIT Vellore</span></div>
+  <p class="header-progress" id="header-progress" hidden></p>
+  <div class="topbar-actions">
+    <details class="export-menu"><summary>Export</summary><div class="export-options"><button id="json" disabled>Download JSON</button><button id="calendar" disabled>Download calendar</button><button id="digest" disabled>Copy digest</button></div></details>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+      <svg class="theme-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.8 12.6a7.3 7.3 0 0 1-9.4-9.4 7.3 7.3 0 1 0 9.4 9.4Z" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+<div class="mobile-quick">
+  <div class="mobile-quick-inner">
+    <span>Team</span>
+    <div class="team-buttons" role="group" aria-label="Quick team size">
+      <button type="button" data-team="1" aria-pressed="true" aria-label="Solo, 1 member">1</button><button type="button" data-team="2" aria-pressed="false" aria-label="2 members">2</button><button type="button" data-team="3" aria-pressed="false" aria-label="3 members">3</button><button type="button" data-team-more aria-label="Set team size of 4 or more" aria-pressed="false">4+</button>
+    </div>
+    <button id="mobile-profile" type="button" aria-expanded="false" aria-controls="profile-panel">Search &amp; profile</button>
+  </div>
+</div>
+</header>
+<main class="workspace">
+  <div class="dashboard">
+    <aside id="profile-panel" class="profile" aria-labelledby="profile-title">
+      <form id="search">
+        <div class="profile-heading"><h2 id="profile-title">Search &amp; profile</h2><button id="reset-profile" type="button">Reset</button></div>
+        <div class="team-panel">
+          <div class="team-heading"><label for="team">Team size</label><output id="team-summary" for="team">Solo (1)</output></div>
+          <div class="team-buttons" role="group" aria-label="Set team size">
+            <button type="button" data-team="1" aria-pressed="true">1</button><button type="button" data-team="2" aria-pressed="false">2</button><button type="button" data-team="3" aria-pressed="false">3</button>
+            <input id="team" type="number" min="1" max="20" value="1" required aria-label="Custom team size">
+          </div>
+          <p class="hint">Updates eligibility and ranking immediately.</p>
+        </div>
+        <label>Institution<input id="institution" value="VIT Vellore"></label>
+        <label>Year of study<select id="year"><option value="">Select year</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Interests<input id="interests" placeholder="AI, web development, design"></label>
+        <div class="chips" role="group" aria-label="Suggested interests">
+          <button type="button" data-interest="AI" aria-pressed="false">AI</button>
+          <button type="button" data-interest="Web" aria-pressed="false">Web</button>
+          <button type="button" data-interest="Design" aria-pressed="false">Design</button>
+        </div>
+        <div class="field-pair">
+          <label>Look ahead<select id="days"><option value="30">30 days</option><option value="60" selected>60 days</option><option value="90">90 days</option></select></label>
+          <label>Sources<select id="scope">
+            <option value="all">All six sources</option>
+            <option value="Devfolio">Devfolio</option>
+            <option value="Unstop">Unstop</option>
+            <option value="Luma">Luma</option>
+            <option value="Hack Club">Hack Club</option>
+            <option value="MLH">MLH</option>
+            <option value="HackIndia">HackIndia</option>
+          </select></label>
+        </div>
+        <details class="search-preferences"><summary>Mode and location</summary>
+          <label>Mode<select id="mode"><option value="">Any mode</option><option value="online">Online</option><option value="hybrid">Hybrid</option><option value="on-site">On-site</option></select></label>
+          <label>Preferred location<input id="region" placeholder="For example, Vellore"></label>
+        </details>
+        <button id="submit" class="primary" type="submit"><span class="spinner" aria-hidden="true"></span><span id="submit-label">Search live events</span></button>
+      </form>
+      <details id="coverage"><summary>Source coverage <span id="source-meter">0 checked</span></summary><ul id="sources"></ul><p id="coverage-empty" class="hint">Sources will appear here as a search runs.</p></details>
+    </aside>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div><h1 id="results-title" tabindex="-1">Upcoming events</h1><p id="status" role="status" data-state="idle">Ready to search.</p></div>
+        <button id="mobile-search" class="primary" type="button">Search live</button>
+      </div>
+      <div id="search-error" role="alert" hidden><span id="search-error-message"></span> <button id="retry-search" type="button">Retry search</button></div>
+      <div class="result-controls">
+        <div class="views" role="group" aria-label="Result view">
+          <button id="list-view" type="button" aria-pressed="true">List</button>
+          <button id="calendar-view" type="button" aria-pressed="false">Calendar</button>
+          <button id="weekend-view" type="button" aria-pressed="false">Weekend shortlist</button>
+        </div>
+        <label class="filter-label"><span class="sr-only">Filter results</span><select id="filter"><option value="">All results</option><option value="open">Verified open</option><option value="blocker">Team size blocker</option></select></label>
+      </div>
+      <section id="calendar-panel" aria-label="Event calendar" hidden>
+        <div class="month-toolbar">
+          <button id="previous-month" type="button" aria-label="Previous month">←</button>
+          <h3 id="month-title" aria-live="polite"></h3>
+          <button id="next-month" type="button" aria-label="Next month">→</button>
+        </div>
+        <div class="calendar-legend"><span>Event dates</span><span>Registration deadlines</span></div>
+        <div id="month-grid"></div><p id="calendar-note" class="hint"></p>
+      </section>
+      <section id="weekend-panel" aria-label="Weekend shortlist" hidden></section>
+      <div id="cards"></div>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-mark" aria-hidden="true"></span>
+        <h3 id="empty-title">Start with your interests</h3>
+        <p id="empty-note">Search live events to see deadlines and entry requirements in one place.</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
