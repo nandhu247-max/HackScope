@@ -17,6 +17,8 @@ HackScope is a live event finder for VIT Vellore students. Its main feature is a
 
 ## Demo script
 
+Use the [three-minute presentation script](PRESENTATION.md) for timings, fallback lines, and likely judge questions.
+
 1. **Discover.** With VIT Vellore and a 60-day window, run a live search. Show the result count and source coverage. State the observed count and any timeouts from the run on screen.
 2. **Explain.** Start with team size 1. Point to an event with a published team minimum or an individual-only rule. Change team size to 3, then open **Why this ranked here** and **Published evidence**. Results rerank locally.
 3. **Verify.** If a matching Unstop application is listed, click **Verify with TinyAgent (paid)** once or show a recent application check. If the form is unavailable, show the reason and leave the status unverified. An approval request is a separate status to explain.
